@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MineGuard Pro - Advanced Mining Safety System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen - NO SIH REFERENCES -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-hard-hat"></i>
+                    <h1>MineGuard Pro</h1>
+                </div>
+                <p class="login-subtitle">Advanced Mining Safety Management System</p>
+                <p class="login-description">Professional Mining Safety Platform</p>
+            </div>
+
+            <!-- Role Toggle Slider -->
+            <div class="role-toggle-container">
+                <div class="role-toggle">
+                    <input type="radio" id="admin-role" name="role" value="admin" checked>
+                    <input type="radio" id="rescue-role" name="role" value="rescue">
+                    <div class="toggle-slider">
+                        <div class="toggle-option">
+                            <label for="admin-role">
+                                <i class="fas fa-user-shield"></i>
+                                <span>Administrator</span>
+                            </label>
+                        </div>
+                        <div class="toggle-option">
+                            <label for="rescue-role">
+                                <i class="fas fa-users-cog"></i>
+                                <span>Rescue Team</span>
+                            </label>
+                        </div>
+                        <div class="slider-indicator"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Single Login Form -->
+            <div class="login-form-container">
+                <div class="role-info">
+                    <div class="admin-info active">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>Administrator Access</h3>
+                        <p>Full system control and oversight</p>
+                    </div>
+                    <div class="rescue-info">
+                        <i class="fas fa-users-cog"></i>
+                        <h3>Rescue Team Dashboard</h3>
+                        <p>Emergency response and worker safety</p>
+                    </div>
+                </div>
+
+                <form id="login-form" class="unified-login-form">
+                    <div class="form-group">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" id="username" class="form-control" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width login-submit-btn">
+                        <i class="fas fa-sign-in-alt"></i> 
+                        <span class="btn-text">Login as Administrator</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="login-footer">
+                <p><strong>Demo Credentials:</strong></p>
+                <div class="credentials-info">
+                    <span class="admin-creds active"><strong>Admin:</strong> admin / admin123</span>
+                    <span class="rescue-creds"><strong>Rescue:</strong> rescue / rescue123</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="main-dashboard" class="main-dashboard hidden">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <div class="logo-section">
+                    <i class="fas fa-hard-hat"></i>
+                    <span class="logo-text">MineGuard Pro</span>
+                </div>
+                <div class="system-status">
+                    <div class="status-dot online"></div>
+                    <span class="status-text">System Online</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="live-time">
+                    <i class="fas fa-clock"></i>
+                    <span id="current-time">00:00:00</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-profile">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name" id="user-display-name">Admin User</span>
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-layout">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <nav class="nav-menu" id="nav-menu">
+                    <!-- Dynamic navigation based on user role -->
+                </nav>
+            </aside>
+
+            <!-- Main Content Container with Relative Positioning -->
+            <main class="main-content">
+                <div class="content-container">
+                    <!-- Overview Panel - DEFAULT VISIBLE -->
+                    <div id="overview-panel" class="panel-content active">
+                        <div class="content-header">
+                            <h1>Mining Safety Overview</h1>
+                            <div class="breadcrumb">Dashboard / Overview</div>
+                        </div>
+
+                        <!-- Metric Cards -->
+                        <div class="metrics-grid">
+                            <div class="metric-card safety-score">
+                                <div class="metric-header">
+                                    <h3>Overall Safety Score</h3>
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="metric-value">
+                                    <span class="value">98</span>
+                                    <span class="unit">%</span>
+                                    <div class="trend positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>+3%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="metric-card active-workers">
+                                <div class="metric-header">
+                                    <h3>Active Workers</h3>
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="metric-value">
+                                    <span class="value">47</span>
+                                    <span class="subtitle">Shift 2</span>
+                                </div>
+                            </div>
+
+                            <div class="metric-card rockfall-risk">
+                                <div class="metric-header">
+                                    <h3>Rockfall Risk</h3>
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="metric-value">
+                                    <span class="value">17</span>
+                                    <span class="unit">%</span>
+                                    <div class="trend negative">
+                                        <i class="fas fa-arrow-down"></i>
+                                        <span>-2%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="metric-card equipment-status">
+                                <div class="metric-header">
+                                    <h3>Equipment Operational</h3>
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <div class="metric-value">
+                                    <span class="value">85</span>
+                                    <span class="unit">%</span>
+                                    <span class="status online">Online</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts Section -->
+                        <div class="charts-section">
+                            <div class="chart-container seismic-chart">
+                                <div class="chart-header">
+                                    <h3>Real-time Seismic Activity</h3>
+                                    <div class="chart-controls">
+                                        <span class="unit-label">mm/s</span>
+                                        <div class="status-indicator active"></div>
+                                    </div>
+                                </div>
+                                <div class="chart-wrapper" style="height: 300px; position: relative;">
+                                    <canvas id="seismicChart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="chart-container environmental-chart">
+                                <div class="chart-header">
+                                    <h3>Environmental Monitoring</h3>
+                                    <div class="legend">
+                                        <div class="legend-item"><span class="color co"></span>CO</div>
+                                        <div class="legend-item"><span class="color ch4"></span>CH₄</div>
+                                        <div class="legend-item"><span class="color o2"></span>O₂</div>
+                                        <div class="legend-item"><span class="color temp"></span>Temperature</div>
+                                        <div class="legend-item"><span class="color humidity"></span>Humidity</div>
+                                    </div>
+                                </div>
+                                <div class="chart-wrapper" style="height: 300px; position: relative;">
+                                    <canvas id="environmentalChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Real-time Monitoring Panel - HIDDEN BY DEFAULT -->
+                    <div id="real-time-monitoring-panel" class="panel-content">
+                        <div class="content-header">
+                            <h1>Real-time Monitoring</h1>
+                            <div class="breadcrumb">Dashboard / Real-time Monitoring</div>
+                        </div>
+                        
+                        <div class="monitoring-layout">
+                            <div class="equipment-section">
+                                <h3>Equipment Status</h3>
+                                <div class="equipment-grid" id="equipment-grid">
+                                    <!-- Dynamic equipment cards -->
+                                </div>
+                            </div>
+                            
+                            <div class="production-section">
+                                <h3>Production Metrics</h3>
+                                <div class="production-stats">
+                                    <div class="production-card">
+                                        <h4>Daily Production</h4>
+                                        <div class="production-value">1,150 <span>/ 1,200 tons</span></div>
+                                        <div class="production-efficiency">95.8% efficiency</div>
+                                    </div>
+                                    <div class="production-card">
+                                        <h4>Weekly Production</h4>
+                                        <div class="production-value">8,050 <span>/ 8,400 tons</span></div>
+                                        <div class="production-efficiency">95.8% efficiency</div>
+                                    </div>
+                                    <div class="production-card">
+                                        <h4>Monthly Production</h4>
+                                        <div class="production-value">34,500 <span>/ 36,000 tons</span></div>
+                                        <div class="production-efficiency">95.8% efficiency</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Crack Detection Panel - HIDDEN BY DEFAULT -->
+                    <div id="ai-crack-detection-panel" class="panel-content">
+                        <div class="content-header">
+                            <h1>🤖 AI Crack Detection System</h1>
+                            <div class="detection-status">
+                                <div class="status-indicator" id="ai-status"></div>
+                                <span id="ai-status-text">Ready for Detection</span>
+                            </div>
+                        </div>
+
+                        <div class="crack-detection-layout">
+                            <!-- Webcam Section -->
+                            <div class="webcam-section">
+                                <div class="webcam-container">
+                                    <div class="webcam-header">
+                                        <h3>🎥 Live Webcam Analysis</h3>
+                                        <div class="camera-status">
+                                            <div class="status-dot" id="camera-status-dot"></div>
+                                            <span id="camera-status-text">Camera Disconnected</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="webcam-display">
+                                        <video id="webcam-video" autoplay muted></video>
+                                        <canvas id="processing-canvas" class="hidden"></canvas>
+                                        <canvas id="detection-overlay"></canvas>
+                                        
+                                        <div class="camera-placeholder" id="camera-placeholder">
+                                            <i class="fas fa-camera fa-4x"></i>
+                                            <p>Click "Start Camera" to begin AI detection</p>
+                                            <small>📄 For demo: Show printed paper with cracks to camera</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="camera-controls">
+                                        <button class="btn btn--primary" id="start-camera-btn" onclick="startWebcamDetection()">
+                                            <i class="fas fa-play"></i> Start Camera
+                                        </button>
+                                        <button class="btn btn--danger" id="stop-camera-btn" onclick="stopWebcamDetection()" disabled>
+                                            <i class="fas fa-stop"></i> Stop Camera
+                                        </button>
+                                        <button class="btn btn--secondary" onclick="captureFrame()">
+                                            <i class="fas fa-camera"></i> Capture Frame
+                                        </button>
+                                        <button class="btn btn--success" onclick="toggleDetection()" id="toggle-detection-btn" disabled>
+                                            <i class="fas fa-brain"></i> Start Detection
+                                        </button>
+                                    </div>
+
+                                    <!-- Risk Assessment -->
+                                    <div class="risk-assessment">
+                                        <div class="risk-header">
+                                            <h4>🎯 Landslide Risk Assessment</h4>
+                                            <span id="risk-percentage" class="risk-value">0%</span>
+                                        </div>
+                                        <div class="risk-bar-container">
+                                            <div class="risk-bar">
+                                                <div class="risk-fill" id="risk-fill"></div>
+                                            </div>
+                                            <div class="risk-labels">
+                                                <span class="safe">Safe (0-30%)</span>
+                                                <span class="moderate">Moderate (30-60%)</span>
+                                                <span class="high">High (60%+)</span>
+                                            </div>
+                                        </div>
+                                        <div class="risk-status" id="risk-status">Safe Conditions</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Detection Results -->
+                            <div class="detection-results">
+                                <h3>🔍 Real-time Detection Results</h3>
+                                
+                                <div class="crack-summary">
+                                    <div class="crack-stat" id="crack-count">
+                                        <span class="count">0</span>
+                                        <span class="label">Total Cracks</span>
+                                    </div>
+                                    <div class="crack-stat" id="avg-length">
+                                        <span class="count">0</span>
+                                        <span class="label">Avg Length (px)</span>
+                                    </div>
+                                    <div class="crack-stat" id="crack-density">
+                                        <span class="count">0.000</span>
+                                        <span class="label">Density</span>
+                                    </div>
+                                </div>
+
+                                <div class="detection-log">
+                                    <h4>📊 Analysis Log</h4>
+                                    <div class="log-container" id="detection-log">
+                                        <div class="log-entry">
+                                            <span class="timestamp">System Ready</span>
+                                            <span class="message">AI crack detection initialized</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="advanced-metrics">
+                                    <h4>📈 Advanced Metrics</h4>
+                                    <div class="metrics-grid-small">
+                                        <div class="metric-item">
+                                            <label>Crack Width:</label>
+                                            <span id="avg-width">0 px</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <label>Orientation:</label>
+                                            <span id="crack-orientation">0%</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <label>Processing FPS:</label>
+                                            <span id="processing-fps">0</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <label>Detection Confidence:</label>
+                                            <span id="detection-confidence">0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Worker Safety Panel - HIDDEN BY DEFAULT -->
+                    <div id="worker-safety-panel" class="panel-content">
+                        <div class="content-header">
+                            <h1>Worker Safety Management</h1>
+                            <div class="safety-controls">
+                                <button class="btn btn--success" onclick="emergencyEvacuation()">
+                                    <i class="fas fa-exclamation-triangle"></i> Emergency Evacuation
+                                </button>
+                                <button class="btn btn--primary" onclick="activateAR()">
+                                    <i class="fas fa-glasses"></i> AR Guidance
+                                </button>
+                            </div>
+                        </div>
+                        <div class="worker-safety-layout">
+                            <div class="worker-table-section">
+                                <h3>Worker Health Monitoring</h3>
+                                <table class="worker-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Location</th>
+                                            <th>Pulse</th>
+                                            <th>Temp</th>
+                                            <th>O₂</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="worker-table-body"></tbody>
+                                </table>
+                            </div>
+                            <div class="location-visualization">
+                                <h3>2D Tunnel Layout</h3>
+                                <div class="tunnel-map">
+                                    <svg id="tunnel-svg" viewBox="0 0 500 300">
+                                        <!-- Main Tunnel -->
+                                        <rect x="50" y="180" width="400" height="40" fill="#1FB8CD" opacity="0.2" stroke="#1FB8CD" stroke-width="2" rx="5"/>
+                                        <text x="250" y="205" text-anchor="middle" fill="white" font-size="12">Main Tunnel</text>
+                                        
+                                        <!-- Side Tunnels -->
+                                        <rect x="180" y="100" width="40" height="80" fill="#FFC185" opacity="0.2" stroke="#FFC185" stroke-width="2" rx="5"/>
+                                        <text x="200" y="145" text-anchor="middle" fill="white" font-size="10">B</text>
+                                        
+                                        <rect x="280" y="140" width="40" height="80" fill="#FFC185" opacity="0.2" stroke="#FFC185" stroke-width="2" rx="5"/>
+                                        <text x="300" y="185" text-anchor="middle" fill="white" font-size="10">D</text>
+                                        
+                                        <!-- Emergency Exits -->
+                                        <circle cx="100" cy="100" r="15" fill="#5D878F" stroke="white" stroke-width="2"/>
+                                        <text x="100" y="85" text-anchor="middle" fill="white" font-size="8">Exit 1</text>
+                                        
+                                        <circle cx="180" cy="80" r="15" fill="#5D878F" stroke="white" stroke-width="2"/>
+                                        <text x="180" y="65" text-anchor="middle" fill="white" font-size="8">Exit 2</text>
+                                        
+                                        <circle cx="350" cy="120" r="15" fill="#5D878F" stroke="white" stroke-width="2"/>
+                                        <text x="350" y="105" text-anchor="middle" fill="white" font-size="8">Exit 3</text>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alert Management Panel - HIDDEN BY DEFAULT -->
+                    <div id="alert-management-panel" class="panel-content">
+                        <div class="content-header">
+                            <h1>Alert Management</h1>
+                            <div class="alert-controls">
+                                <button class="btn btn--primary" onclick="refreshAlerts()">
+                                    <i class="fas fa-sync"></i> Refresh Alerts
+                                </button>
+                                <button class="btn btn--secondary" onclick="clearAllAlerts()">
+                                    <i class="fas fa-trash"></i> Clear All
+                                </button>
+                            </div>
+                        </div>
+                        <div class="alerts-content">
+                            <div class="alert-item emergency">
+                                <div class="alert-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                                <div class="alert-content">
+                                    <h4>Worker Huma vitals critical</h4>
+                                    <p>Immediate attention required - 2 min ago</p>
+                                </div>
+                                <button class="btn btn--danger" onclick="respondToAlert('huma-critical')">Respond</button>
+                            </div>
+                            <div class="alert-item warning">
+                                <div class="alert-icon"><i class="fas fa-exclamation-circle"></i></div>
+                                <div class="alert-content">
+                                    <h4>Camera CAM003 offline</h4>
+                                    <p>Deep section monitoring interrupted - 15 min ago</p>
+                                </div>
+                                <button class="btn btn--warning" onclick="investigateAlert('cam003-offline')">Investigate</button>
+                            </div>
+                            <div class="alert-item info">
+                                <div class="alert-icon"><i class="fas fa-info-circle"></i></div>
+                                <div class="alert-content">
+                                    <h4>Daily safety briefing completed</h4>
+                                    <p>Day shift briefing finished - 2 hours ago</p>
+                                </div>
+                                <button class="btn btn--secondary" onclick="viewAlert('safety-briefing')">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
